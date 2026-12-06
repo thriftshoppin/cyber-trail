@@ -1,5 +1,5 @@
 {
-  "name": "Cyber Trail",
+  "name": "CyberCode",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "customizations": {
     "vscode": {
@@ -12,5 +12,5 @@
       ]
     }
   },
-  "postStartCommand": "echo '\\n\\n=== CYBER TRAIL ===\\nRun: python3 cyber_trail.py\\nOr with AI-DM: python3 cyber_trail.py --ai-dm\\n\\n'"
+  "postStartCommand": "echo '\\n\\n=== CYBERCODE ===\\nRun: python3 -m cybercode --help\\n\\n'"
 }

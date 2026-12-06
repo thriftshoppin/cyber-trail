@@ -1,0 +1,156 @@
+{
+  "name": "Neon Debt (example)",
+  "premise": "A crew inherits a dead fixer's debts and his enemies, and has one month to find out who really killed him.",
+  "tone": "Noir, fast, loyal-to-your-crew-or-nothing.",
+  "acts": [
+    {
+      "id": 1,
+      "title": "The Inheritance",
+      "summary": "The crew learns what they now owe and to whom."
+    },
+    {
+      "id": 2,
+      "title": "Collections",
+      "summary": "Every creditor wants something different. Some want him alive."
+    },
+    {
+      "id": 3,
+      "title": "Who Pays",
+      "summary": "The killer is revealed and the crew decides what the debt is worth."
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "act": 1,
+      "title": "The Will",
+      "location": "A noodle bar above the smog line",
+      "goal": "Claim the dead fixer's contact list",
+      "beats": [
+        "Reading of the will via recorded hologram",
+        "A stranger in the corner leaves early",
+        "First collector calls"
+      ],
+      "npcs": [
+        "Marlo Okafor"
+      ],
+      "threads": [
+        "Who killed Vik"
+      ],
+      "tension": 3,
+      "status": "ready",
+      "notes": "Let the players decide what to do with the stranger."
+    },
+    {
+      "id": 2,
+      "act": 1,
+      "title": "Cold Storage",
+      "location": "Flooded parking structure clinic",
+      "goal": "Find the body and the last-seen data",
+      "beats": [
+        "Clinic staff are nervous",
+        "The body has recent surgery",
+        "Chrome removed is missing"
+      ],
+      "npcs": [
+        "Ines Reyes"
+      ],
+      "threads": [
+        "Who killed Vik"
+      ],
+      "tension": 5,
+      "status": "planned",
+      "notes": ""
+    },
+    {
+      "id": 3,
+      "act": 2,
+      "title": "First Collection",
+      "location": "Corp plaza that closes at dusk",
+      "goal": "Negotiate or run from a corp creditor",
+      "beats": [
+        "Polite threat",
+        "Offer of a job",
+        "A trap that is also a favour"
+      ],
+      "npcs": [],
+      "threads": [],
+      "tension": 6,
+      "status": "planned",
+      "notes": ""
+    },
+    {
+      "id": 4,
+      "act": 3,
+      "title": "The Last Payment",
+      "location": "Dead mall with one working escalator",
+      "goal": "Confront the killer",
+      "beats": [
+        "Crew assembled by their own enemies",
+        "A choice that costs someone",
+        "Debt cleared or inherited"
+      ],
+      "npcs": [
+        "Marlo Okafor"
+      ],
+      "threads": [
+        "Who killed Vik"
+      ],
+      "tension": 9,
+      "status": "planned",
+      "notes": ""
+    }
+  ],
+  "npcs": [
+    {
+      "id": 1,
+      "name": "Marlo Okafor",
+      "role": "Fixer",
+      "faction": "Street Syndicate",
+      "want": "to pay off a debt that keeps growing",
+      "secret": "set up the last job that went bad",
+      "notes": ""
+    },
+    {
+      "id": 2,
+      "name": "Ines Reyes",
+      "role": "Ripperdoc",
+      "faction": "",
+      "want": "to protect a sibling nobody knows about",
+      "secret": "has a failing implant",
+      "notes": ""
+    }
+  ],
+  "factions": [
+    {
+      "id": 1,
+      "name": "Street Syndicate",
+      "goal": "Collect everything Vik owed",
+      "heat": 4,
+      "notes": ""
+    },
+    {
+      "id": 2,
+      "name": "Meridian Corp",
+      "goal": "Bury a data leak",
+      "heat": 2,
+      "notes": ""
+    }
+  ],
+  "locations": [
+    {
+      "id": 1,
+      "name": "Noodle bar above the smog line",
+      "vibe": "Neon rain, warm, watched",
+      "notes": ""
+    }
+  ],
+  "threads": [
+    {
+      "id": 1,
+      "name": "Who killed Vik",
+      "status": "open",
+      "clue": "The chrome removed from the body was recent, and traceable."
+    }
+  ]
+}

@@ -1,8 +1,44 @@
-# Cyber Trail
+# CyberCode
 
-**Unofficial fan project.**
+**Unofficial fan project.** A tabletop campaign workbench for a Cyberpunk-style game, plus the original **Cyber Trail** travel game.
 
-Oregon Trail-style terminal game with mechanics and flavor inspired by Cyberpunk Red.
+Zero dependencies. Python 3.8+.
+
+## Storyboard your campaign
+
+Campaigns are plain JSON files in `campaigns/` (hand-editable, git-friendly). An example, `campaigns/example-neon-debt.json`, ships with the repo.
+
+```bash
+python3 -m cybercode new "My Campaign" --premise "..." --tone "..."
+python3 -m cybercode -c my-campaign add act        # prompts for fields
+python3 -m cybercode -c my-campaign add scene      # title, act, location, goal, beats, NPCs, tension...
+python3 -m cybercode -c my-campaign add npc        # also: faction, location, thread
+python3 -m cybercode -c my-campaign board          # act-by-act storyboard in the terminal
+python3 -m cybercode -c my-campaign set scene 2 status played
+python3 -m cybercode -c my-campaign export html -o board.html   # shareable board page
+python3 -m cybercode -c my-campaign export md   -o bible.md     # full campaign bible
+```
+
+`-c` can be omitted when `campaigns/` holds a single file.
+
+## At the table
+
+```bash
+python3 -m cybercode roll 6 4 --dv 15      # d10 + STAT 6 + SKILL 4 vs DV 15 (10 explodes up, 1 fumbles down)
+python3 -m cybercode gen npc -n 3          # also: location, complication, hook, gig
+python3 -m cybercode fight                 # initiative + HP tracker
+```
+
+Run `python3 -m cybercode` with no arguments for a small menu.
+
+## Cyber Trail (travel game)
+
+The Oregon Trail-style terminal game that started this repo is now a module:
+
+```bash
+python3 -m cybercode trail            # or: python3 cyber_trail.py
+python3 -m cybercode trail --ai-dm
+```
 
 ## Disclaimer
 
@@ -14,20 +50,4 @@ This is an independent fan work. I do not own, and claim no ownership of:
 
 Cyberpunk is a trademark of CD Projekt Red. The Cyberpunk Red tabletop RPG is published by R. Talsorian Games and created by Mike Pondsmith.
 
-This project is not affiliated with, endorsed by, or sponsored by CD Projekt Red, R. Talsorian Games, or any related entities. It is a personal, non-commercial fan creation for entertainment only.
-
-## Play in Codespaces
-
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/thriftshoppin/cyber-trail)
-
-1. Click the badge
-2. Terminal opens
-3. Run: `python3 cyber_trail.py`
-
-## Local
-
-```bash
-python3 cyber_trail.py
-```
-
-No dependencies. Python 3.8+.
+This project is not affiliated with, endorsed by, or sponsored by CD Projekt Red, R. Talsorian Games, or any related entities. It is a personal, non-commercial fan creation for entertainment only. See `DISCLAIMER.md`.
