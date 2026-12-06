@@ -35,7 +35,7 @@ def board(c, width=34):
     return "\n".join("  ".join((col[i] if i < len(col) else "").ljust(width) for col in cells) for i in range(h)).rstrip()
 
 
-def markdown(c):
+def markdown(c, players=False):
     o = [f"# {c['name']}", ""]
     if c["premise"]:
         o += [f"**Premise:** {c['premise']}", ""]
@@ -48,9 +48,9 @@ def markdown(c):
             o += [f"- **Location:** {s['location']}", f"- **Goal:** {s['goal']}"]
             if s["npcs"]: o.append("- **NPCs:** " + ", ".join(s["npcs"]))
             if s["threads"]: o.append("- **Threads:** " + ", ".join(s["threads"]))
-            if s["beats"]:
+            if s["beats"] and not players:
                 o += ["- **Beats:**"] + [f"  {i}. {b}" for i, b in enumerate(s["beats"], 1)]
-            if s["notes"]: o.append(f"- **GM notes:** {s['notes']}")
+            if s["notes"] and not players: o.append(f"- **GM notes:** {s['notes']}")
             o.append("")
     for title, key, fields in [("NPCs", "npcs", ["role", "faction", "want", "secret", "notes"]),
                                ("Factions", "factions", ["goal", "heat", "notes"]),
@@ -60,7 +60,8 @@ def markdown(c):
             o += [f"## {title}", ""]
             for i in c[key]:
                 name = i.get("name", "")
-                o.append(f"- **{name}**" + "".join(f" · {f}: {i[f]}" for f in fields if i.get(f) not in ("", 0, None)))
+                hide = ("secret", "notes", "heat", "clue") if players else ()
+                o.append(f"- **{name}**" + "".join(f" · {f}: {i[f]}" for f in fields if f not in hide and i.get(f) not in ("", 0, None)))
             o.append("")
     return "\n".join(o)
 

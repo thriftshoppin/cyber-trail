@@ -36,6 +36,10 @@ python3 -m cybercode atlas Watson                         # areas, factions, adv
 
 The atlas covers Watson, Westbrook, City Center, Heywood, Santo Domingo, Pacifica, Dogtown and the Badlands, with short original summaries. Treat the games and official books as canon.
 
+## GM engine (behind the screen)
+
+Combat, checks, cyberware and Humanity, and net actions run through `python3 -m cybercode gm ...`, which prints JSON for a GM or a GM agent. The tunable numbers are hidden campaign params. See `GM_AGENT.md`. Use `export md --players` for a spoiler-free player handout.
+
 ## At the table
 
 ```bash

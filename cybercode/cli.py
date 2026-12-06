@@ -1,7 +1,7 @@
 """CyberCode command line.  python3 -m cybercode --help"""
 import argparse, glob, os, random, sys
 
-from . import atlas, campaign as cp, character, dice, export, rules, tables
+from . import gm as gmmod, atlas, campaign as cp, character, dice, export, rules, tables
 
 FOLDER = "campaigns"
 
@@ -69,7 +69,7 @@ def cmd_set(a):
 
 def cmd_export(a):
     c = cp.load(pick_campaign(a.campaign))
-    text = export.page(c) if a.format == "html" else export.markdown(c)
+    text = export.page(c) if a.format == "html" else export.markdown(c, a.players)
     if a.out:
         with open(a.out, "w", encoding="utf-8") as f:
             f.write(text)
@@ -153,6 +153,11 @@ def cmd_char(a):
             print(text)
 
 
+def cmd_gm(a):
+    path = pick_campaign(a.campaign)
+    gmmod.run(a, path, cp.load(path))
+
+
 def cmd_atlas(a):
     print(atlas.show(a.district) if a.district else atlas.overview())
 
@@ -187,13 +192,20 @@ def build():
     s = sub.add_parser("set", help="change one field of an item"); s.add_argument("kind", choices=kinds); s.add_argument("id", type=int); s.add_argument("field"); s.add_argument("value"); s.set_defaults(f=cmd_set)
     s = sub.add_parser("list", help="list items"); s.add_argument("kind", choices=kinds); s.set_defaults(f=cmd_list)
     s = sub.add_parser("board", help="storyboard in the terminal"); s.set_defaults(f=cmd_board)
-    s = sub.add_parser("export", help="markdown or html storyboard"); s.add_argument("format", choices=["md", "html"]); s.add_argument("-o", "--out"); s.set_defaults(f=cmd_export)
+    s = sub.add_parser("export", help="markdown or html storyboard"); s.add_argument("format", choices=["md", "html"]); s.add_argument("-o", "--out"); s.add_argument("--players", action="store_true", help="md only: hide secrets, beats and GM notes"); s.set_defaults(f=cmd_export)
     s = sub.add_parser("roll", help="d10 + STAT + SKILL (+MOD) [vs DV]"); s.add_argument("stat", type=int); s.add_argument("skill", type=int); s.add_argument("mod", type=int, nargs="?", default=0); s.add_argument("--dv", type=int); s.set_defaults(f=cmd_roll)
     s = sub.add_parser("gen", help="random npc/location/complication/hook/gig"); s.add_argument("kind", choices=list(tables.GENERATORS)); s.add_argument("-n", type=int, default=3); s.set_defaults(f=cmd_gen)
     s = sub.add_parser("fight", help="initiative and HP tracker"); s.set_defaults(f=cmd_fight)
     s = sub.add_parser("char", help="character sheets"); s.add_argument("action", choices=["new", "list", "sheet", "check"])
     s.add_argument("name", nargs="?"); s.add_argument("role", nargs="?"); s.add_argument("--random", action="store_true")
     s.add_argument("--id", type=int); s.add_argument("--html", action="store_true"); s.add_argument("-o", "--out"); s.set_defaults(f=cmd_char)
+    s = sub.add_parser("gm", help="GM-only mechanics engine (JSON out; for a GM or GM agent)")
+    s.add_argument("action", choices=["params", "set-param", "state", "check", "init", "attack", "install", "shock", "net", "heal"])
+    s.add_argument("--who", type=int, nargs="*"); s.add_argument("--target", type=int); s.add_argument("--skill", default="Handgun")
+    s.add_argument("--weapon", default="3d6"); s.add_argument("--dv", type=int); s.add_argument("--mod", type=int, default=0)
+    s.add_argument("--location", choices=["body", "head"], default="body"); s.add_argument("--context")
+    s.add_argument("--item"); s.add_argument("--amount", type=int, default=0); s.add_argument("--key"); s.add_argument("--value")
+    s.add_argument("--dry", action="store_true", help="preview without changing the campaign file"); s.set_defaults(f=cmd_gm)
     s = sub.add_parser("atlas", help="Night City districts"); s.add_argument("district", nargs="?"); s.set_defaults(f=cmd_atlas)
     s = sub.add_parser("trail", help="play the Cyber Trail travel game"); s.add_argument("--ai-dm", action="store_true"); s.set_defaults(f=cmd_trail)
     return p
