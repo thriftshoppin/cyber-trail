@@ -24,7 +24,7 @@ def path_for(name, folder="campaigns"):
 
 
 def new(name, premise="", tone=""):
-    return {"name": name, "premise": premise, "tone": tone, "acts": [], "scenes": [], "npcs": [],
+    return {"name": name, "era": "2077", "premise": premise, "tone": tone, "characters": [], "acts": [], "scenes": [], "npcs": [],
             "factions": [], "locations": [], "threads": []}
 
 
@@ -33,6 +33,8 @@ def load(path):
         c = json.load(f)
     for coll, _ in KINDS.values():
         c.setdefault(coll, [])
+    c.setdefault("characters", [])
+    c.setdefault("era", "2077")
     return c
 
 

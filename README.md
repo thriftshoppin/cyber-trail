@@ -21,6 +21,21 @@ python3 -m cybercode -c my-campaign export md   -o bible.md     # full campaign 
 
 `-c` can be omitted when `campaigns/` holds a single file.
 
+## Characters and Night City (2077)
+
+Rules follow the Cyberpunk RED structure: ten roles, ten STATs, d10 + STAT + skill, HP, Humanity. All creation numbers live in `cybercode/rules.py` so you can check them against your copy of the book.
+
+```bash
+python3 -m cybercode char new "Dez Okoro" Solo --random   # point-buy random build (or omit --random for a blank sheet)
+python3 -m cybercode char list
+python3 -m cybercode char check --id 1                    # validate stat/skill points
+python3 -m cybercode char sheet --id 1 --html -o dez.html # printable sheet (or leave off --html for Markdown)
+python3 -m cybercode atlas                                # all districts, danger rating
+python3 -m cybercode atlas Watson                         # areas, factions, adventure hooks
+```
+
+The atlas covers Watson, Westbrook, City Center, Heywood, Santo Domingo, Pacifica, Dogtown and the Badlands, with short original summaries. Treat the games and official books as canon.
+
 ## At the table
 
 ```bash
